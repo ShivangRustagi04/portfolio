@@ -62,6 +62,7 @@
         .nav-links {
             display: flex;
             gap: 30px;
+            counter-reset: item;
         }
         
         .nav-links a {
@@ -73,17 +74,13 @@
             position: relative;
         }
         
-        .nav-links {
-    counter-reset: item; /* Initialize the counter */
-}
-
-.nav-links a::before {
-    content: '0' counter(item) '.';
-    counter-increment: item; /* Increment for each link */
-    margin-right: 5px;
-    color: var(--secondary-color);
-    font-size: 14px;
-}
+        .nav-links a::before {
+            content: '0' counter(item) '.';
+            counter-increment: item;
+            margin-right: 5px;
+            color: var(--secondary-color);
+            font-size: 14px;
+        }
         
         .nav-links a:hover {
             color: var(--secondary-color);
@@ -131,7 +128,7 @@
         .hero-description {
             font-size: 20px;
             color: var(--text-color);
-            max-width: 600px;
+            max-width: 650px;
             margin-bottom: 30px;
         }
         
@@ -242,6 +239,7 @@
             flex-wrap: wrap;
             gap: 10px;
         }
+        
         .foxgen-logo-card {
             background: linear-gradient(135deg, #0f172a, #020617);
             display: flex;
@@ -255,7 +253,6 @@
             height: auto;
             object-fit: contain;
         }
-
         
         .skill-tag {
             background-color: var(--dark-color);
@@ -338,7 +335,7 @@
         .job-company {
             color: var(--secondary-color);
             font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
-            margin-bottom: 15px;
+            margin-bottom: 5px;
         }
         
         .job-date {
@@ -619,7 +616,7 @@
                 <p class="hero-subtitle">Hi, my name is</p>
                 <h1 class="hero-title">Shivang Rustagi.</h1>
                 <h1 class="hero-title" style="color: var(--text-color);">I build intelligent systems.</h1>
-                <p class="hero-description">I'm a <span>B.Tech student</span> specializing in <span>Artificial Intelligence & Data Science</span> with a passion for building AI-driven solutions that solve real-world problems.</p>
+                <p class="hero-description">I'm an <span>Analyst - Data Science</span> at <span>SiriusAI</span> specializing in full-stack AI applications, RAG pipelines, and LLM-powered workflows that solve real-world problems.</p>
                 <div class="hero-btns">
                     <a href="#projects" class="btn btn-primary">View My Work</a>
                     <a href="#contact" class="btn btn-outline">Get In Touch</a>
@@ -637,29 +634,32 @@
             </div>
             <div class="about-content">
                 <div class="about-text">
-                    <p>Hello! I'm Shivang, a passionate AI and Data Science student currently pursuing my B.Tech at Guru Gobind Singh Indraprastha University with a GPA of 8.2/10.0.</p>
-                    <p>I have hands-on experience in building AI-driven applications through various internships where I've developed solutions like resume parsers, interview bots, and data analysis tools that have boosted productivity by up to 60%.</p>
-                    <p>My expertise lies in leveraging cutting-edge technologies like NLP, Computer Vision, and Large Language Models to create intelligent systems that solve real-world problems.</p>
+                    <p>Hello! I'm Shivang, an Analyst - Data Science at SiriusAI and a B.Tech graduate in Artificial Intelligence &amp; Data Science from Guru Gobind Singh Indraprastha University (GPA: 8.2/10.0).</p>
+                    <p>Promoted from Data &amp; AI Intern via a Pre-Placement Offer (PPO), I focus on building production-ready AI platforms—including compliance portals, RAG-based policy chats with cited sources, and LLM-driven automation tools—as well as prior internship work like resume parsers and voice interview bots that boosted productivity by up to 60%.</p>
+                    <p>My work bridges machine learning, Generative AI, and full-stack engineering, turning LLMs, vector search, and cloud infrastructure into reliable, user-facing software.</p>
                     
                     <div class="skills">
                         <h4>Here are some technologies I've been working with:</h4>
                         <div class="skill-tags">
                             <span class="skill-tag">Python</span>
-                            <span class="skill-tag">Machine Learning</span>
-                            <span class="skill-tag">Deep Learning</span>
-                            <span class="skill-tag">NLP</span>
-                            <span class="skill-tag">Computer Vision</span>
-                            <span class="skill-tag">LLM</span>
-                            <span class="skill-tag">RAG</span>
-                            <span class="skill-tag">React</span>
-                            <span class="skill-tag">Node.js</span>
-                            <span class="skill-tag">Django</span>
                             <span class="skill-tag">SQL</span>
-                            <span class="skill-tag">AWS</span>
-                            <span class="skill-tag">Gemini API</span>
-                            <span class="skill-tag">OpenAI</span>
-                            <span class="skill-tag">Agentic AI</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Vite</span>
+                            <span class="skill-tag">FastAPI</span>
+                            <span class="skill-tag">Django</span>
+                            <span class="skill-tag">Flask</span>
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">pgvector</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">LLMs</span>
+                            <span class="skill-tag">RAG</span>
+                            <span class="skill-tag">FAISS</span>
                             <span class="skill-tag">LangChain</span>
+                            <span class="skill-tag">Amazon Bedrock</span>
+                            <span class="skill-tag">AWS (ECS, EC2, S3, RDS, Polly)</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">Hugging Face</span>
+                            <span class="skill-tag">Agentic AI</span>
                         </div>
                     </div>
                 </div>
@@ -687,30 +687,37 @@
                 <button class="tab-btn" data-tab="macgence">Macgence</button>
             </div>
 
-
             <div class="tab-content active" id="siriusai">
-                <h3 class="job-title">Data & AI Intern</h3>
-                <p class="job-company">SiriusAI</p>
-                <p class="job-date">Feb 2026 - Present</p>
-            
+                <!-- Full-Time Role -->
+                <h3 class="job-title">Analyst - Data Science</h3>
+                <p class="job-company">SiriusAI · Full-time</p>
+                <p class="job-date">Jul 2026 - Present</p>
+                <div class="job-description">
+                    <ul>
+                        <li>Promoted from <strong>Data &amp; AI Intern</strong> after receiving a <strong>Pre-Placement Offer (PPO)</strong> based on performance and project contributions.</li>
+                        <li>Building a compliance portal for a legal team with modules for policies, issues, procedures, vendors, and contracts—featuring version history, review and approval workflows, role-based access, and audit logs using <strong>React, Vite, FastAPI, and PostgreSQL</strong>.</li>
+                        <li>Built a RAG-based policy chat answering questions directly from policy documents with cited sources, handling document ingestion, chunking, embeddings, <strong>pgvector</strong> search, and generation via <strong>Amazon Bedrock</strong>.</li>
+                        <li>Extended a complaint management platform with LLM-powered summarization, response letter generation, Excel upload with visual diff, version history, and analytics dashboards.</li>
+                        <li>Deployed services on <strong>AWS (ECS, S3)</strong> and set up automated testing and CI pipelines to make releases more reliable.</li>
+                    </ul>
+                </div>
+
+                <!-- Internship Role -->
+                <h3 class="job-title" style="margin-top: 35px;">Data &amp; AI Intern</h3>
+                <p class="job-company">SiriusAI · Internship</p>
+                <p class="job-date">Feb 2026 - Jun 2026</p>
                 <div class="job-description">
                     <ul>
                         <li>Developed and maintained AI-powered legal technology solutions using full-stack development and Generative AI.</li>
-            
                         <li>Built responsive frontend interfaces and dashboards for legal workflow management using React, Next.js, TypeScript, and modern UI frameworks.</li>
-            
                         <li>Designed and implemented scalable backend services, REST APIs, authentication modules, and database integrations to support enterprise legal platforms.</li>
-            
                         <li>Developed AI-assisted response letter generation and refinement systems using Large Language Models (LLMs), reducing manual drafting effort and improving response quality.</li>
-            
                         <li>Integrated Retrieval-Augmented Generation (RAG), prompt engineering, and document intelligence pipelines for context-aware legal document processing.</li>
-            
                         <li>Collaborated with product and engineering teams to deploy AI-powered automation features that streamlined legal operations and document workflows.</li>
-            
-                        <li>Worked across the complete software development lifecycle including architecture, development, testing, deployment, and monitoring of AI-enabled applications.</li>
                     </ul>
                 </div>
             </div>
+
             <div class="tab-content" id="hiringdog">
                 <h3 class="job-title">ML Researcher Intern</h3>
                 <p class="job-company">Hiringdog</p>
@@ -767,74 +774,75 @@
             </div>
         </div>
     </section>
+
     <!-- Live Projects Section -->
-<section id="live-projects" class="section">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-number">03.</span>
-            <h2 class="section-title">Live Projects</h2>
-        </div>
+    <section id="live-projects" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">03.</span>
+                <h2 class="section-title">Live Projects</h2>
+            </div>
 
-        <div class="projects-grid">
-                        <!-- Foxgen -->
-            <div class="project-card">
-                <div class="project-img foxgen-logo-card">
-                    <img src="WhatsApp_Image_2026-01-21_at_08.23.48-removebg-preview.png" alt="Foxgen Logo" class="foxgen-logo">
-                    <div class="project-overlay">
-                        <a href="https://foxgen.in" target="_blank" class="btn btn-outline">
-                            View Live
-                        </a>
+            <div class="projects-grid">
+                <!-- Foxgen -->
+                <div class="project-card">
+                    <div class="project-img foxgen-logo-card">
+                        <img src="WhatsApp_Image_2026-01-21_at_08.23.48-removebg-preview.png" alt="Foxgen Logo" class="foxgen-logo">
+                        <div class="project-overlay">
+                            <a href="https://foxgen.in" target="_blank" class="btn btn-outline">
+                                View Live
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Foxgen</h3>
+                        <p>
+                            A production-grade AI SaaS platform for automated content creation and workflow
+                            orchestration including text, images, voiceovers, videos, thumbnails,
+                            and AI-powered editing.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Next.js</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                            <span class="tech-tag">LLMs</span>
+                            <span class="tech-tag">Cloudflare</span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="project-info">
-                    <h3>Foxgen</h3>
-                    <p>
-                        A production-grade AI SaaS platform for automated content creation and workflow
-                        orchestration including text, images, voiceovers, videos, thumbnails,
-                        and AI-powered editing.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Next.js</span>
-                        <span class="tech-tag">Node.js</span>
-                        <span class="tech-tag">TypeScript</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                        <span class="tech-tag">LLMs</span>
-                        <span class="tech-tag">Cloudflare</span>
+                <!-- Coding Assistant Bot -->
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+                             alt="Coding Assistant Bot">
+                        <div class="project-overlay">
+                            <a href="https://assistantbot.streamlit.app/" target="_blank" class="btn btn-outline">
+                                View Live
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Coding Assistant Bot</h3>
+                        <p>
+                            An interactive coding assistant that generates runnable code,
+                            explains solutions step-by-step, debugs code, and provides
+                            context-aware suggestions using an LLM-backed pipeline.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">LangChain</span>
+                            <span class="tech-tag">Streamlit</span>
+                            <span class="tech-tag">LLM</span>
+                        </div>
                     </div>
                 </div>
             </div>
-            <!-- Coding Assistant Bot -->
-            <div class="project-card">
-                <div class="project-img">
-                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
-                         alt="Coding Assistant Bot">
-                    <div class="project-overlay">
-                        <a href="https://assistantbot.streamlit.app/" target="_blank" class="btn btn-outline">
-                            View Live
-                        </a>
-                    </div>
-                </div>
-
-                <div class="project-info">
-                    <h3>Coding Assistant Bot</h3>
-                    <p>
-                        An interactive coding assistant that generates runnable code,
-                        explains solutions step-by-step, debugs code, and provides
-                        context-aware suggestions using an LLM-backed pipeline.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">LangChain</span>
-                        <span class="tech-tag">Streamlit</span>
-                        <span class="tech-tag">LLM</span>
-                    </div>
-                </div>
-            </div>
-
         </div>
-    </div>
-</section>
+    </section>
 
     <!-- Projects Section -->
     <section id="projects" class="section">
@@ -870,7 +878,6 @@
                         <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Gyani - AI Interview Bot">
                         <div class="project-overlay">
                             <a href="https://github.com/ShivangRustagi04/AI" target="_blank" class="btn btn-outline">View Project</a>
-                            
                         </div>
                     </div>
                     <div class="project-info">
@@ -921,7 +928,7 @@
             </div>
             <div class="contact-content">
                 <h3 class="contact-title">Let's Connect</h3>
-                <p class="contact-description">I'm currently looking for new opportunities in AI and Data Science. Whether you have a question or just want to say hi, I'll do my best to get back to you!</p>
+                <p class="contact-description">Whether you want to collaborate on an AI project, talk about full-stack LLM systems, or just say hi, my inbox is always open—I'll do my best to get back to you!</p>
                 <a href="mailto:shivangrustagi04@gmail.com" class="btn btn-primary contact-btn">Say Hello</a>
             </div>
         </div>
@@ -936,8 +943,7 @@
                     <a href="https://github.com/ShivangRustagi04" target="_blank" class="social-link"><i class="fab fa-github"></i></a>
                     <a href="https://x.com/rustagi_sh44531" target="_blank" class="social-link"><i class="fab fa-twitter"></i></a>
                 </div>
-                <p class="copyright">Designed & Built by Shivang Rustagi</p>
-
+                <p class="copyright">Designed &amp; Built by Shivang Rustagi</p>
             </div>
         </div>
     </footer>
@@ -970,11 +976,9 @@
         
         tabBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-                // Remove active class from all buttons and contents
                 tabBtns.forEach(b => b.classList.remove('active'));
                 tabContents.forEach(c => c.classList.remove('active'));
                 
-                // Add active class to clicked button and corresponding content
                 btn.classList.add('active');
                 const tabId = btn.getAttribute('data-tab');
                 document.getElementById(tabId).classList.add('active');
